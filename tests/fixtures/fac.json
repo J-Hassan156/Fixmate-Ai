@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"node/9","properties":{"name":"Test Cafe","amenity":"cafe"},"geometry":{"type":"Point","coordinates":[0.0075,0.0075]}}]}

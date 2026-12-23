@@ -1,0 +1,11 @@
+(()=>{const g=i=>document.getElementById(i),app=document.querySelector(".app"),wrap=document.querySelector(".mapwrap");
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,rail=document.createElement("nav");rail.className="rail";
+const add=(label,d,fn,href)=>{const e=document.createElement(href?"a":"button");if(href)e.href=href;else{e.type="button";e.onclick=fn}e.innerHTML=svg(d)+label;rail.appendChild(e)};
+add("Map","M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2v14M15 6v14",()=>hideAll());
+add("Report","M12 5v14M5 12h14",()=>g("rb").click());
+add("My reports","M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",()=>g(sessionStorage.getItem("fm_tok")?"mb":"ab").click());
+add("3D campus","M12 3 3 8v8l9 5 9-5V8l-9-5zM3 8l9 5 9-5M12 13v8",null,"campus3d.html");
+add("Dashboard","M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",null,"dashboard.html");
+app.prepend(rail);
+const lp=g("layers").parentElement;lp.classList.add("lp");wrap.appendChild(lp);
+const f=document.createElement("button");f.type="button";f.className="fab";f.textContent="+";f.setAttribute("aria-label","Report an issue");f.onclick=()=>g("rb").click();wrap.appendChild(f)})();

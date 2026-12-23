@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FixMate AI · Campus map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&family=Montserrat:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/map.css"></head><body>
+<div class="wel" id="wel" role="dialog" aria-modal="true" aria-labelledby="wh"><div class="wrap">
+<section><img class="fm" src="assets/fixmate-logo.png" alt="FixMate AI, built for CUSIT"><h1 id="wh">Spot it. Pin it.<br>Get it fixed.</h1><p>Report a campus problem on the map and follow it until it is resolved.</p>
+<button class="role main" data-in>I am a student<small>Report a problem and track it</small></button>
+<button class="role" data-in>I am faculty or staff<small>Sign in with your university account</small></button>
+<button class="link" data-map>Explore the campus map</button> <a href="campus3d.html" style="color:#22d3ee;margin-left:16px">View 3D campus</a></section>
+<div class="stage"><video src="assets/intro.mp4" poster="assets/intro-poster.jpg" muted playsinline autoplay loop controls aria-label="How FixMate AI works"></video></div>
+</div></div>
+<header class="top" id="top"><img class="fm" src="assets/fixmate-logo.png" alt="FixMate AI"><b>Campus maintenance</b></header>
+<div class="app">
+<aside class="side" id="side">
+<header><img class="fm" src="assets/fixmate-logo.png" alt="FixMate AI, built for CUSIT"><b style="font-size:16px">FixMate AI · Campus map</b><br><small id="uni">City University of Science &amp; IT, Peshawar</small></header>
+<div class="sec"><button class="btn c" id="rb" style="width:100%">＋ Report an issue</button><button class="btn" id="ab" style="width:100%;margin-top:8px">Sign in</button><button class="btn" id="mb" style="width:100%;margin-top:8px;display:none">My complaints</button><div id="cl" style="margin-top:8px"></div></div>
+<div class="sec"><input type="search" id="q" placeholder="Search buildings and facilities" aria-label="Search buildings and facilities"></div>
+<div id="list" aria-live="polite"></div>
+<div class="sec"><h3>Filter facilities</h3><div id="chips"><small>Chips appear when facility data is loaded.</small></div></div>
+<div class="sec ly"><h3>Layers</h3><div id="layers"></div></div>
+<div class="sec"><button class="btn p" id="up">Preview GeoJSON (not saved)</button><input type="file" id="file" accept=".geojson,.json" hidden><br><small style="color:var(--mu)">Preview an Overpass Turbo export in this browser only. Nothing is saved.</small></div>
+</aside>
+<div class="mapwrap"><div id="map"></div>
+<button class="btn tog" id="tog">☰ Search</button>
+<div class="empty" id="empty"><h3>Verified campus mapping required</h3><p id="ep"></p></div>
+<div class="note" id="toast" role="alert" style="display:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1200;max-width:90%"></div>
+<div class="leg" id="leg"></div>
+<aside class="det" id="det" aria-live="polite"></aside>
+<aside class="det" id="mine" aria-label="My complaints"><button class="btn x" aria-label="Close" onclick="hideAll()">✕</button><h2>My complaints</h2><div id="ml" style="margin-top:12px"></div></aside>
+<aside class="det" id="auth" aria-label="Sign in"><button class="btn x" aria-label="Close" onclick="hideAll()">✕</button><h2>Sign in</h2>
+<label for="ae">Email</label><input type="text" id="ae" autocomplete="username"><label for="ap">Password</label><input type="password" id="ap" autocomplete="current-password">
+<p><button class="btn p" id="al">Sign in</button></p><hr style="border:0;border-top:1px solid var(--bd)"><h3>New student?</h3>
+<label for="an">Full name</label><input type="text" id="an"><label for="au">University</label><select id="au"></select>
+<p class="note">Sign-up creates a student account. Staff and administrator accounts are created by your university.</p>
+<p id="am" role="status"></p><p><button class="btn" id="ar">Create student account</button> <button class="btn" onclick="$('auth').style.display='none'">Close</button></p></aside>
+<aside class="det" id="rep" aria-label="Report an issue"><button class="btn x" aria-label="Close" onclick="document.getElementById('rx').click()">✕</button><h2>Report an issue</h2>
+<label for="rc">Category</label><select id="rc"></select>
+<label for="rp">Priority</label><select id="rp"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select>
+<label for="rbld">Building</label><select id="rbld"></select>
+<label>Location</label><p class="note" id="rl">Tap or click the map to place a marker, or choose a building above.</p><button class="btn" id="rpb" type="button">Place at selected building</button>
+<label for="rd">Description</label><textarea id="rd" rows="4" maxlength="2000" placeholder="What is wrong? (at least 10 characters). English, Urdu or Roman Urdu."></textarea>
+<p class="note" id="aib" style="display:none" aria-live="polite"></p>
+<label for="ri">Photos (optional, up to 4)</label><input type="file" id="ri" accept="image/jpeg,image/png,image/webp" multiple>
+<p id="rm" role="status"></p><p><button class="btn p" id="rs">Submit complaint</button> <button class="btn" id="rx">Cancel</button></p></aside></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/map.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/quick-report.js"></script>
+<script src="js/nav-rail.js"></script>
+<script src="js/voice.js"></script>
+<link rel="stylesheet" href="css/animations.css">
+</body></html>

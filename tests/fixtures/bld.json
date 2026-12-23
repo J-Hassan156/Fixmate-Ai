@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","id":"way/1","properties":{"name":"Test Block A","building":"yes"},"geometry":{"type":"Polygon","coordinates":[[[0.001,0.001],[0.002,0.001],[0.002,0.002],[0.001,0.002],[0.001,0.001]]]}},
+{"type":"Feature","id":"way/2","properties":{"name":"Test Block B","building":"yes","building:levels":"3"},"geometry":{"type":"Polygon","coordinates":[[[0.004,0.004],[0.005,0.004],[0.005,0.005],[0.004,0.005],[0.004,0.004]]]}}]}

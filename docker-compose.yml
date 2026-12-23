@@ -1,0 +1,8 @@
+# Local PostgreSQL + PostGIS for development.  docker compose up -d
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment: { POSTGRES_DB: fixmate, POSTGRES_USER: fixmate, POSTGRES_PASSWORD: change-me }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes: { pgdata: {} }
