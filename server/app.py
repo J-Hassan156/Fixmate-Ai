@@ -23,8 +23,9 @@ from .assistant import answer
 from .security import check_pw, hash_pw
 
 ROOT = Path(__file__).parent
-DSN = os.getenv("FIXMATE_DSN", "postgresql://localhost/fixmate")
-UPLOADS = Path(os.getenv("FIXMATE_UPLOADS", ROOT / "uploads")); UPLOADS.mkdir(parents=True, exist_ok=True)
+DSN = os.getenv("FIXMATE_DSN") or os.getenv("DATABASE_URL") or "postgresql://localhost/fixmate"
+# Vercel's filesystem is read-only except /tmp (files there are temporary)
+UPLOADS = Path("/tmp/uploads" if os.getenv("VERCEL") else os.getenv("FIXMATE_UPLOADS", ROOT / "uploads")); UPLOADS.mkdir(parents=True, exist_ok=True)
 SECRET = os.getenv("FIXMATE_JWT_SECRET")
 if not SECRET:
     SECRET = secrets.token_urlsafe(32)
@@ -36,7 +37,7 @@ NEXT = {"pending": {"in_progress", "resolved", "rejected"}, "in_progress": {"pen
         "resolved": {"in_progress"}, "rejected": {"pending"}}
 MAX_BYTES, MAX_FILES = 5 * 1024 * 1024, 4
 
-pool = ConnectionPool(DSN, min_size=1, max_size=10, kwargs={"row_factory": dict_row}, timeout=5, open=False)
+pool = ConnectionPool(DSN, min_size=1, max_size=10, kwargs={"row_factory": dict_row, "prepare_threshold": None}, timeout=5, open=False)
 
 @asynccontextmanager
 async def lifespan(_):
